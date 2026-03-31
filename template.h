@@ -31,7 +31,7 @@ inline MemoryBlock* head = nullptr; // 内存块链表头指针
  * @return 拆分后新块的指针（如果拆分失败,返回nullptr）
  */
 inline MemoryBlock* splitBlock(MemoryBlock* block, size_t size) {
-    if (block->size < size + sizeof(MemoryBlock)) {
+    if (block->size < static_cast<int>(size + sizeof(MemoryBlock))) {
         return nullptr; // 无法拆分
     }
     // 创建新的内存块
@@ -79,7 +79,7 @@ inline MemoryBlock* allocate(int size){
             current->is_free = false;
 
             // 如果块比请求的大小大得多，尝试拆分
-            if (current->size > size + sizeof(MemoryBlock)) {
+            if (current->size > static_cast<int>(size + sizeof(MemoryBlock))) {
                 splitBlock(current, size);
             }
 
